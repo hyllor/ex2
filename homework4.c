@@ -2,8 +2,8 @@
 
 /*
  * Practice 4: Operators and Control Structures
- * Student Name:
- * Student I.D:
+ * Student Name: Itai Tillman
+ * Student I.D: 221374085
  * Instructions: Complete the TODO sections in each exercise function.
  */
 
@@ -141,7 +141,41 @@ static void clearInputBuffer(void)
  */
 void runCalculator(void)
 {
-    /* TODO: Implement the calculator. */
+    double calcNum1, calcNum2, calcResult;
+    char calcOperator;
+
+    printf("Enter first number: ");
+    scanf(" %lf", &calcNum1);
+
+    printf("Enter an operator (+, -, *, /): ");
+    scanf(" %c", &calcOperator);
+
+    printf("Enter second number: ");
+    scanf(" %lf", &calcNum2);
+
+    switch (calcOperator) {
+        case '+':
+            calcResult = calcNum1 + calcNum2;
+            break;
+        case '-':
+            calcResult = calcNum1 - calcNum2;
+            break;
+        case '*':
+            calcResult = calcNum1 * calcNum2;
+            break;
+        case '/':
+            if (calcNum2 == 0) {
+                printf("Error: Division by zero is not allowed.\n");
+                return;
+            }
+            calcResult = calcNum1 / calcNum2;
+            break;
+        default:
+        printf("Error: Invalid operator '%c'. Supported operators are +, -, *, /.\n", calcOperator); 
+        return;
+    }
+    printf("Result: %.2lf\n", calcResult);
+
 }
 
 /*
@@ -151,7 +185,23 @@ void runCalculator(void)
  */
 void printFibonacci(void)
 {
-    /* TODO: Implement Fibonacci. */
+    unsigned long fibonacciInput, fibonacciNumber, fibonacciLastNumber, fibonacciLastLastNumber;
+    printf("Enter a non-negative index (0-%d): ", FIBONACCI_MAX_INDEX);
+    scanf("%lu", &fibonacciInput);
+    if (fibonacciInput > FIBONACCI_MAX_INDEX) {
+        printf("Error: Index must be between 0 and %d inclusive.", FIBONACCI_MAX_INDEX);
+        return;
+    }
+    fibonacciNumber = 1;
+    fibonacciLastNumber = 1;
+    fibonacciLastLastNumber = 0;
+    for (unsigned i = 1; i < fibonacciInput; i++) {
+        fibonacciNumber = fibonacciLastNumber+ fibonacciLastLastNumber;
+        fibonacciLastLastNumber = fibonacciLastNumber;
+        fibonacciLastNumber = fibonacciNumber;
+    }
+    if (fibonacciInput == 0) {fibonacciNumber = 0;}
+    printf("F(%lu) = %lu", fibonacciInput, fibonacciNumber);
 }
 
 /*
@@ -160,7 +210,26 @@ void printFibonacci(void)
  */
 void printMultiplicationTable(void)
 {
-    /* TODO: Implement the multiplication table. */
+    printf("\n    |");
+
+    for (int i = 1; i <=MULTIPLICATION_TABLE_SIZE; i++) 
+    {
+        printf("%4d", i);
+    }
+
+    printf("\n\n----+");
+
+    for (int i = 1; i <=MULTIPLICATION_TABLE_SIZE; i++) 
+    {
+        printf("----");
+    }
+    
+    for (int i = 1; i <=MULTIPLICATION_TABLE_SIZE; i++) {
+        printf("\n\n%3d | ", i);
+        for (int j = 1; j <=MULTIPLICATION_TABLE_SIZE; j++) {
+            printf("%3d ", i*j);
+        }
+    }
 }
 
 /*
@@ -172,7 +241,37 @@ void printMultiplicationTable(void)
  */
 void checkIdDigit(void)
 {
-    /* TODO: Implement the ID check digit calculation. */
+    char idDigits[ID_DIGITS_COUNT];
+    int idTotal = 0, idCheckDigit;
+    printf("Enter the first %d digits of the ID: ", ID_DIGITS_COUNT);
+    scanf("%8s", idDigits);
+    for (int i = 0; i < ID_DIGITS_COUNT; i++) 
+    {
+        if (!((idDigits[i] >= 48) && (idDigits[i] <= 57))) {
+            printf("Error: Input must contain only decimal digits (0-9).");
+            return;
+        }
+        idDigits[i] = idDigits[i] - '0';
+    }
+
+    for (int i = 0; i < ID_DIGITS_COUNT; i++) {
+        if ((i + 1) % 2 == 0) 
+        {
+            if ((idDigits[i] * 2) >= 10) {
+                idTotal += (idDigits[i]*2 % 10) + (idDigits[i]*2 / 10);
+            }
+            else {
+                idTotal += idDigits[i] * 2;
+            }
+        }
+        else {
+            idTotal += idDigits[i];
+        }
+    }
+
+    idCheckDigit = (10 - (idTotal % 10)) % 10;
+    printf("Check digit: %d", idCheckDigit);
+
 }
 
 /*
@@ -181,7 +280,28 @@ void checkIdDigit(void)
  */
 void calculateDigitsSum(void)
 {
-    /* TODO: Implement the final digit sum. */
+    int digitSumNum, digitSumTotal = 0;
+    
+    printf("Enter a non-negative integer: ");
+    scanf("%d", &digitSumNum);
+    if (digitSumNum < 0) {
+        printf("Error: Number must be non-negative.");
+        return;
+    }
+    
+    do {
+        digitSumTotal = 0;
+
+        while (digitSumNum > 0) {
+            digitSumTotal += digitSumNum % 10;
+            digitSumNum /= 10;
+        }
+
+        digitSumNum = digitSumTotal;
+
+    } while (digitSumTotal > 9);
+
+    printf("Final digit sum: %d", digitSumTotal);
 }
 
 /*
@@ -192,7 +312,37 @@ void calculateDigitsSum(void)
  */
 void processNumbersList(void)
 {
-    /* TODO: Implement the numbers list. */
+    int proccessNumsInput = 1, proccessNumsSum = 0, proccessNumsCount = 0, proccessNumsLargest = 0;
+    double proccessNumsAverage;
+
+    printf("Enter positive integers (enter 0 or a negative number to stop): \n");
+
+
+    while (proccessNumsInput > 0)
+    {
+        scanf(" %d", &proccessNumsInput);
+        if (proccessNumsInput <= 0) {break;}
+
+        if ((proccessNumsInput % 5) == 0) {continue;}
+        proccessNumsSum = proccessNumsInput + proccessNumsSum;
+        proccessNumsCount++;
+        if (proccessNumsInput > proccessNumsLargest) {
+            proccessNumsLargest = proccessNumsInput;
+        }
+
+
+    }
+    if (proccessNumsCount > 0) {
+    proccessNumsAverage = (double) proccessNumsSum / proccessNumsCount;
+
+    printf("Sum: %d\n", proccessNumsSum);
+    printf("Average: %.2lf\n", proccessNumsAverage);
+    printf("Largest: %d\n", proccessNumsLargest);
+    }
+    else {
+        printf("No valid numbers were accepted. Sum, average, and maximum are unavailable.");
+    }
+
 }
 
 /*
@@ -203,5 +353,42 @@ void processNumbersList(void)
  */
 void playSevenBoom(void)
 {
-    /* TODO: Implement Seven Boom. */
+    int sevenBoomUserInput, sevenBoomNumContainsSeven;
+    char sevenBoomUserInputChar;
+
+    printf("Starting Seven Boom from 1 to %d!\n", SEVEN_BOOM_LIMIT);
+    for (int i = 1; i <= SEVEN_BOOM_LIMIT; i++) {
+        sevenBoomNumContainsSeven = 0;
+
+        if (((i % 10) == 7) || (((i/10) % 10) == 7) || ((i % 7) == 0)) {
+            sevenBoomNumContainsSeven = 1;
+        } 
+
+
+        if (i % 2) {
+            printf("\n\nYour turn: ");
+            scanf("%d", &sevenBoomUserInput);
+            if ((sevenBoomUserInput != i) && !sevenBoomNumContainsSeven) {
+                printf("\nWrong! Expected '%d'. You lose. haha!", i);
+                return;
+            }
+            if (sevenBoomNumContainsSeven) {
+                scanf("%c", &sevenBoomUserInputChar);
+                if (sevenBoomUserInputChar != 'b') {
+                    printf("\nWrong! Expected 'b'. You lose. haha!");
+                    return;
+                }
+            }
+        } 
+        else {
+            if (sevenBoomNumContainsSeven) {
+                printf("\nComputer: b");
+            }
+            else {
+                printf("\nComputer: %d", i);
+            }
+        }
+    }
+    printf("Congratulations! You reached %d and won Seven Boom! You are worthy of my special method!\n", SEVEN_BOOM_LIMIT);
+    clearInputBuffer();
 }
